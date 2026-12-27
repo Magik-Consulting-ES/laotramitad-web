@@ -1,0 +1,38 @@
+/* The colors of the game: night and heat. */
+:root { --night: #08070d; --raised: #16121f; --cream: #fff3df; --soft: #b3a9c4; --hot: #ff8a3d; color-scheme: dark; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; color: var(--cream); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(90% 600px at 80% 0, #2a1250, transparent) no-repeat var(--night);
+}
+main, header, footer { max-width: 760px; margin: 0 auto; padding: 24px 20px; }
+h1 { font-size: clamp(2.2rem, 8vw, 3.8rem); line-height: 1.08; margin: 32px 0 16px; text-wrap: balance; }
+h2 { font-size: 1.3rem; margin: 32px 0 6px; }
+p, li { color: var(--soft); }
+p { margin: 0 0 12px; }
+a { color: var(--hot); }
+a:focus-visible { outline: 3px solid var(--hot); outline-offset: 3px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; color: inherit; font-weight: 700; text-decoration: none; }
+.brand img { border-radius: 10px; }
+.lede { font-size: 1.2rem; }
+em { font-style: normal; background: linear-gradient(90deg, #ff4f7d, #ff7a2f 50%, #ffd25a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+strong { color: var(--cream); }
+.wide { max-width: 1040px; }
+section { padding: 40px 0; }
+section h2 { font-size: clamp(1.7rem, 5vw, 2.6rem); line-height: 1.15; margin: 0 0 14px; }
+.hero, .row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 32px 64px; align-items: center; }
+.row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+.flip { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+.flip .phone { order: 1; }
+.phone { width: min(100%, 290px); height: auto; margin: 0 auto; border: 7px solid #1d1927; border-radius: 42px; box-shadow: 0 0 0 1px #5d5570, 0 30px 80px #a3216f55; }
+.stores { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.stores span { border: 1px solid var(--hot); border-radius: 99px; padding: 10px 18px; color: var(--hot); font-weight: 600; }
+.promises { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.promises li { background: var(--raised); border-radius: 20px; padding: 20px; }
+.promises strong { display: block; font-size: 1.15rem; }
+@media (max-width: 720px) {
+  .hero, .row, .flip { grid-template-columns: minmax(0, 1fr); }
+  .row > div { order: -1; }
+  .flip .phone { order: 0; }
+}
+footer { border-top: 1px solid #ffffff1a; margin-top: 48px; font-size: .9rem; }
